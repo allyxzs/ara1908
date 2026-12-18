@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Tests, demo and chart
+        run: |
+          chmod +x bin/ara1908
+          go vet ./...
+          go test ./... -count=1
+          ./bin/ara1908 --version
+          ./bin/ara1908 demo
+          ./bin/ara1908 plan exemplo/pao.json
+          ./bin/ara1908 grafico /tmp/ara1908-grafico.svg
+          diff assets/grafico.svg /tmp/ara1908-grafico.svg
