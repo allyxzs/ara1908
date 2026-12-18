@@ -1,0 +1,9 @@
+{
+  "loaves": 2,
+  "loaf_weight_g": 800,
+  "hydration_pct": 72,
+  "salt_pct": 2.0,
+  "yeast_pct": 0.8,
+  "temp_c": 24,
+  "start_at": "09:00"
+}
